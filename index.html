@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dizájnos Weboldal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="logo">◈ Studio</a>
+    <ul class="nav-links">
+      <li><a href="#features">Funkciók</a></li>
+      <li><a href="#about">Rólunk</a></li>
+      <li><a href="#cta">Kapcsolat</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
+      <span class="toggle-icon">☀️</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menü">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">✦ Új generáció</span>
+      <h1 class="hero-title">Alkoss valami<br /><span class="gradient-text">lenyűgözőt</span></h1>
+      <p class="hero-sub">Egy modern sablon, amely egyesíti az elegáns dizájnt és a kristálytiszta kódot. Nincs kompromisszum.</p>
+      <div class="hero-buttons">
+        <a href="#features" class="btn btn-primary">Fedezd fel ↓</a>
+        <a href="#about" class="btn btn-ghost">Tudj meg többet</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-label">Funkciók</span>
+      <h2>Minden, amire szükséged van</h2>
+      <p>Három alapelv, amelyre minden projektünket építjük.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Villámgyors</h3>
+        <p>Optimalizált kód, minimális függőségek. Az oldal azonnal betölt, a felhasználó pedig örömmel tér vissza.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Letisztult dizájn</h3>
+        <p>Gondosan megtervezett vizuális rendszer, amely minden eszközön tökéletesen néz ki és jól olvasható.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Megbízható</h3>
+        <p>Stabil alap, akadálymentesített markup és bevált megoldások, melyekre hosszú távon is számíthatsz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-image">
+      <div class="image-placeholder">
+        <span>◈</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">Rólunk</span>
+      <h2>Dizájn, ami<br />célt szolgál</h2>
+      <p>Hiszünk abban, hogy a jó dizájn nem csupán esztétikum – hanem kommunikáció. Minden döntés mögött szándék áll: a felhasználónak egyszerűbbé, szebb élménnyé tenni a digitális teret.</p>
+      <p>Csapatunk összeköti a kreatív látásmódot a technikai precizitással, hogy olyan megoldások szülessenek, amelyek igazán számítanak.</p>
+      <a href="#cta" class="btn btn-primary">Lépj kapcsolatba →</a>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="cta">
+    <div class="cta-content">
+      <h2>Készen állsz a következő lépésre?</h2>
+      <p>Kezdjük el együtt. Az első konzultáció ingyenes és kötelezettségmentes.</p>
+      <a href="mailto:hello@studio.hu" class="btn btn-light">Írj nekünk ✉</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="logo">◈ Studio</a>
+      <ul class="footer-links">
+        <li><a href="#features">Funkciók</a></li>
+        <li><a href="#about">Rólunk</a></li>
+        <li><a href="#cta">Kapcsolat</a></li>
+      </ul>
+      <p class="copyright">© 2026 Studio. Minden jog fenntartva.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dark / Light téma váltó
+    const toggle = document.getElementById('themeToggle');
+    const icon = toggle.querySelector('.toggle-icon');
+    const html = document.documentElement;
+
+    toggle.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      icon.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    // Hamburger menü
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Fade-in scroll animáció
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card, .about-image, .about-text, .cta-content').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
